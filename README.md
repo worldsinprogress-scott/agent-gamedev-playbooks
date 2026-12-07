@@ -1,13 +1,15 @@
 # Agent game-dev playbooks
 
-Practices for AI agents that build games and assets by driving the tools themselves (through an MCP server, the tool's scripting API, or headless commands), with a separate review pass, an adversarial critic, and a human gate for feel and art. These are not guides for a person using an editor with a chat sidebar.
+Practices for AI agents that build games and assets by driving the tools themselves (through an MCP server, the tool's scripting API, headless commands, or a code-only web stack), with a separate review pass, an adversarial critic, and a human gate for feel and art. These are not guides for a person using an editor with a chat sidebar.
 
 ## What it is
 
-Five markdown playbooks, one per tool or pipeline, all using the same builder-and-critic loop.
+Markdown playbooks and a decision tree, all using the same builder-and-critic loop.
 
 | Playbook | Use it for |
 |---|---|
+| [Game stack decision tree](game-stack-decision-tree.md) | Choose an engine, asset pipeline, builder, critic, and first pilot for a planned game |
+| [three.js](threejs-playbook.md) | Browser 3D showcases and code-first 3D games (WebGPURenderer with a WebGL 2 fallback) |
 | [Godot](godot-playbook.md) | The lightest engine to hand to an agent |
 | [Blender](blender-playbook.md) | Agent-built 3D assets (MCP or headless scripts), exported to an engine |
 | [Combined pipelines](combo-pipelines-playbook.md) | Blender to Godot, Unity, or Unreal: units, axes, naming, import settings, and critics across two tools |
@@ -18,7 +20,7 @@ Five markdown playbooks, one per tool or pipeline, all using the same builder-an
 
 | Role | Who |
 |---|---|
-| Builder | **Gemini 4 Neon** through Google Antigravity (Gemini CLI or the API where better suited). Carbon is an optional upgrade. |
+| Builder | **Gemini 4 Neon** through Google Antigravity (Gemini CLI or the API where better suited). Carbon is an optional upgrade; confirm access if and when a Google AI Ultra plan is in use. |
 | Critic (a) | A **Neon** review pass in a separate conversation, findings only. |
 | Critic (b) | **Grok 4.7** through Grok Build or Grok Bot, adversarial and read-only. |
 | Human | The project owner: the feel-gate and art direction. Taste is never decided by a critic. |
@@ -27,7 +29,9 @@ Each playbook uses the same loop (build, builder self-check, Neon review, Grok c
 
 ## Reference hardware
 
-Hardware notes in the playbooks assume an Apple M4 Mac mini with 16 GB of unified memory and roughly 32 to 35 GB of free disk, checked on 6 December 2026. The Godot plus Blender pair fits comfortably. Unity is possible but tight on disk. Unreal needs an external SSD or a bigger machine.
+Hardware notes in the playbooks assume an Apple M4 Mac mini with 16 GB of unified memory and roughly 32 to 35 GB of free disk, checked on 6 December 2026. A three.js plus Vite project, and the Godot plus Blender pair, fit comfortably. Unity is possible but tight on disk. Unreal needs an external SSD or a bigger machine.
+
+A reasonable pilot order is the three.js storm-at-sea canoe scene (no engine install), then Godot plus Blender, then Unity, with Unreal waiting on storage or a larger machine.
 
 ## Evidence labels
 
@@ -43,7 +47,7 @@ Hardware notes in the playbooks assume an Apple M4 Mac mini with 16 GB of unifie
 
 ## Live link
 
-There is no playable build here. Studio work is at [scottmorganwip.com](https://scottmorganwip.com), with playable pieces on the [Games](https://scottmorganwip.com/games/) page and tools on [Builds](https://scottmorganwip.com/builds/).
+There is no playable build here. Studio work is at [scottmorganwip.com](https://scottmorganwip.com), with playable pieces on the [Games](https://scottmorganwip.com/games/) page and tools on [Builds](https://scottmorganwip.com/builds/). Deploying a new piece there is a separate step and is not done from these documents.
 
 ## Screenshots
 
@@ -55,7 +59,7 @@ Researched and drafted with AI agents from public documentation, MCP server READ
 
 ## Stack
 
-Markdown. The tools the playbooks describe are Blender, Godot, Unity 6, Unreal Engine 5.9, Google Antigravity, Grok Build, and MCP or CLI bridges.
+Markdown. The tools the playbooks describe include three.js, Vite, Blender, Godot, Unity 6, Unreal Engine 5.9, Google Antigravity, Grok Build, and MCP or CLI bridges.
 
 ## License
 
